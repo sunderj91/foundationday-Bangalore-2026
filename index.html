@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SY 12th Foundation Day · Bangalore Scorekeeper</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:     #f5f0eb;
+  --bg2:    #ede8e0;
+  --card:   #ffffff;
+  --border: rgba(0,0,0,0.08);
+  --text:   #1a1a2e;
+  --muted:  #7a7a8a;
+  --T0: #ea580c;   /* ORANGE */
+  --T1: #7c3aed;   /* PURPLE */
+  --T2: #0f172a;   /* WHITE team — dark text on white bg */
+  --T2bg: #f8fafc;
+  --T3: #1e293b;   /* BLACK */
+  --accent: #ea580c;
+  --accent2: #7c3aed;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  background: var(--bg);
+  background-image:
+    radial-gradient(ellipse at 10% 0%, rgba(234,88,12,0.06) 0%, transparent 40%),
+    radial-gradient(ellipse at 90% 100%, rgba(124,58,237,0.06) 0%, transparent 40%);
+  min-height: 100vh;
+  font-family: 'DM Sans', sans-serif;
+  color: var(--text);
+  padding-bottom: 80px;
+}
+
+/* ── HEADER ── */
+header {
+  background: rgba(255,255,255,0.85);
+  border-bottom: 1px solid var(--border);
+  padding: 14px 18px;
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+  backdrop-filter: blur(12px);
+  position: sticky; top: 0; z-index: 100;
+  box-shadow: 0 1px 12px rgba(0,0,0,0.07);
+}
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand-sq {
+  background: var(--text); color: #fff;
+  font-family: 'Space Grotesk', sans-serif; font-size: 11px; font-weight: 700;
+  line-height: 1.2; padding: 5px 8px; letter-spacing: 1px; border-radius: 4px;
+}
+.brand-text .ev {
+  font-family: 'Playfair Display', serif; font-size: 17px; font-weight: 800;
+  color: var(--text); line-height: 1; letter-spacing: 0.5px;
+}
+.brand-text .ev span {
+  background: linear-gradient(135deg, #ea580c, #7c3aed);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.brand-text .loc {
+  font-family: 'Space Grotesk', sans-serif; font-size: 10px; font-weight: 600;
+  letter-spacing: 3px; color: var(--muted); text-transform: uppercase; margin-top: 2px;
+}
+.hdr-right { display: flex; align-items: center; gap: 10px; }
+#sync-status {
+  font-family: 'Space Grotesk', sans-serif; font-size: 10px; font-weight: 600;
+  letter-spacing: 1px; color: var(--muted); min-width: 90px; text-align: right;
+}
+.reset-btn {
+  background: #fef2f2; border: 1px solid #fecaca;
+  color: #dc2626; font-family: 'Space Grotesk', sans-serif;
+  font-size: 11px; font-weight: 700; letter-spacing: 1px; padding: 6px 14px;
+  border-radius: 20px; cursor: pointer; transition: all .2s;
+}
+.reset-btn:hover { background: #fee2e2; border-color: #fca5a5; }
+
+/* ── TABS ── */
+.tabs {
+  display: flex; max-width: 720px; margin: 16px auto 0; padding: 0 14px; gap: 6px;
+}
+.tab-btn {
+  flex: 1; font-family: 'Space Grotesk', sans-serif; font-size: 13px; font-weight: 600;
+  letter-spacing: 1px; padding: 10px 6px; border-radius: 10px;
+  border: 1px solid var(--border); background: var(--card);
+  color: var(--muted); cursor: pointer; transition: all .25s; text-align: center;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+}
+.tab-btn:hover { background: var(--bg2); color: var(--text); }
+.tab-btn.active {
+  background: var(--text); color: #fff; border-color: var(--text);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+/* ── SCOREBOARD ── */
+.scoreboard {
+  display: grid; grid-template-columns: repeat(4,1fr);
+  gap: 8px; padding: 14px 14px 0; max-width: 720px; margin: 0 auto;
+}
+.team-card {
+  background: var(--card); border: 1.5px solid var(--border);
+  border-radius: 14px; padding: 12px 8px 14px; text-align: center;
+  position: relative; overflow: hidden; transition: all .3s;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+.team-card::before { content:''; position:absolute; top:0;left:0;right:0;height:4px; border-radius: 14px 14px 0 0; }
+.tc0::before { background: var(--T0); }
+.tc1::before { background: var(--T1); }
+.tc2::before { background: #94a3b8; }
+.tc3::before { background: var(--T3); }
+.team-card.leader {
+  border-color: var(--T0);
+  box-shadow: 0 4px 20px rgba(234,88,12,0.15);
+}
+.tname-inp {
+  background: transparent; border: none;
+  border-bottom: 1px dashed rgba(0,0,0,0.15);
+  color: var(--text); font-family: 'Space Grotesk', sans-serif;
+  font-size: 11px; font-weight: 700; letter-spacing: 1px;
+  text-align: center; width: 100%; outline: none;
+  padding-bottom: 3px; margin-bottom: 6px; text-transform: uppercase;
+}
+.tname-inp::placeholder { color: rgba(0,0,0,0.25); }
+.ttotal { font-family: 'Playfair Display', serif; font-size: 40px; font-weight: 800; line-height: 1; }
+.tc0 .ttotal { color: var(--T0); }
+.tc1 .ttotal { color: var(--T1); }
+.tc2 .ttotal { color: #475569; }
+.tc3 .ttotal { color: var(--T3); }
+.pts-lbl { font-family: 'Space Grotesk', sans-serif; font-size: 9px; font-weight: 600; letter-spacing: 3px; color: var(--muted); margin-top: 2px; text-transform: uppercase; }
+.lead-badge {
+  display: inline-block;
+  background: linear-gradient(135deg, var(--T0), var(--T1));
+  color: #fff; font-family: 'Space Grotesk', sans-serif;
+  font-size: 9px; font-weight: 700; letter-spacing: 1px;
+  padding: 2px 8px; border-radius: 20px; margin-top: 5px;
+}
+
+/* ── SECTION HDR ── */
+.sec-hdr {
+  font-family: 'Space Grotesk', sans-serif; font-size: 11px; font-weight: 700;
+  letter-spacing: 4px; color: var(--muted); text-transform: uppercase;
+  padding: 20px 14px 8px; max-width: 720px; margin: 0 auto;
+}
+.events-wrap { display: flex; flex-direction: column; gap: 10px; padding: 0 14px; max-width: 720px; margin: 0 auto; }
+
+/* ── EVENT CARD ── */
+.ev-card {
+  background: var(--card); border: 1.5px solid var(--border);
+  border-radius: 14px; overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+.ev-hdr { display: flex; align-items: center; justify-content: space-between; padding: 10px 16px; gap: 8px; }
+.ev-title { font-family: 'Space Grotesk', sans-serif; font-size: 14px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+.ev-meta  { font-family: 'DM Sans', sans-serif; font-size: 11px; color: var(--muted); margin-top: 1px; }
+.ev-badge {
+  font-family: 'Space Grotesk', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 1px;
+  padding: 3px 10px; border-radius: 20px; white-space: nowrap;
+  background: var(--bg2); color: var(--muted); border: 1px solid var(--border);
+}
+.ec-culturals   .ev-hdr { background: #fff7ed; border-bottom: 1.5px solid #fed7aa; } .ec-culturals   .ev-title { color: #c2410c; }
+.ec-cricket     .ev-hdr { background: #faf5ff; border-bottom: 1.5px solid #ddd6fe; } .ec-cricket     .ev-title { color: #6d28d9; }
+.ec-soccer      .ev-hdr { background: #f0fdfa; border-bottom: 1.5px solid #99f6e4; } .ec-soccer      .ev-title { color: #0f766e; }
+.ec-volley      .ev-hdr { background: #fffbeb; border-bottom: 1.5px solid #fde68a; } .ec-volley      .ev-title { color: #b45309; }
+.ec-badminton   .ev-hdr { background: #fff1f2; border-bottom: 1.5px solid #fecdd3; } .ec-badminton   .ev-title { color: #be123c; }
+.ec-tabletennis .ev-hdr { background: #f0fdf4; border-bottom: 1.5px solid #bbf7d0; } .ec-tabletennis .ev-title { color: #15803d; }
+.ec-girlsrelay  .ev-hdr { background: #fff7ed; border-bottom: 1.5px solid #fed7aa; } .ec-girlsrelay  .ev-title { color: #c2410c; }
+
+/* ── FIXTURE ROW ── */
+.fix-row { padding: 10px 16px; border-bottom: 1px solid var(--border); }
+.fix-row:last-child { border-bottom: none; }
+.fix-matchlbl { font-family: 'Space Grotesk', sans-serif; font-size: 9px; font-weight: 700; letter-spacing: 3px; color: var(--muted); margin-bottom: 6px; text-transform: uppercase; }
+.fix-teams { display: flex; align-items: center; margin-bottom: 8px; }
+.fix-team { flex: 1; display: flex; align-items: center; gap: 6px; font-family: 'Space Grotesk', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.5px; color: var(--text); }
+.fix-team.right { flex-direction: row-reverse; }
+.tdot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; border: 1.5px solid rgba(0,0,0,0.1); }
+.vs { font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 500; color: var(--muted); padding: 0 10px; }
+.win-btns { display: flex; gap: 5px; }
+.win-btn {
+  flex: 1; background: var(--bg); border: 1.5px solid var(--border);
+  color: var(--muted); font-family: 'Space Grotesk', sans-serif;
+  font-size: 10px; font-weight: 700; letter-spacing: 0.5px; padding: 6px 4px;
+  border-radius: 8px; cursor: pointer; transition: all .2s; text-align: center;
+}
+.win-btn:hover { background: var(--bg2); color: var(--text); border-color: rgba(0,0,0,0.15); }
+.win-btn.sel-0 { background: #fff7ed; border-color: var(--T0); color: var(--T0); font-weight: 700; }
+.win-btn.sel-1 { background: #faf5ff; border-color: var(--T1); color: var(--T1); font-weight: 700; }
+.win-btn.sel-2 { background: #f1f5f9; border-color: #64748b; color: #334155; font-weight: 700; }
+.win-btn.sel-3 { background: #f8fafc; border-color: #334155; color: #1e293b; font-weight: 700; }
+.draw-btn {
+  background: var(--bg); border: 1.5px solid var(--border);
+  color: var(--muted); font-family: 'Space Grotesk', sans-serif;
+  font-size: 9px; font-weight: 700; letter-spacing: 1px; padding: 6px 8px;
+  border-radius: 8px; cursor: pointer; transition: all .2s; white-space: nowrap;
+}
+.draw-btn:hover { background: var(--bg2); }
+.draw-btn.sel-draw { background: #f1f5f9; border-color: #94a3b8; color: #334155; }
+.mom-row { display: flex; align-items: center; gap: 8px; margin-top: 7px; }
+.mom-lbl { font-family: 'Space Grotesk', sans-serif; font-size: 9px; font-weight: 700; letter-spacing: 2px; color: var(--T0); white-space: nowrap; text-transform: uppercase; }
+.mom-inp {
+  flex: 1; background: var(--bg); border: 1.5px solid var(--border);
+  border-radius: 8px; color: var(--text); font-family: 'DM Sans', sans-serif;
+  font-size: 13px; font-weight: 500; padding: 5px 10px; outline: none; transition: all .2s;
+}
+.mom-inp::placeholder { color: var(--muted); }
+.mom-inp:focus { border-color: var(--T0); background: #fff7ed; }
+.mom-inp.filled { border-color: rgba(234,88,12,0.4); background: #fff7ed; }
+
+/* ── POSITION ROWS ── */
+.pos-rows { padding: 10px 16px; display: flex; flex-direction: column; gap: 8px; }
+.pos-row { display: flex; align-items: center; gap: 10px; }
+.pos-name { font-family: 'Space Grotesk', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.5px; flex: 1; color: var(--text); }
+.pos-btns { display: flex; gap: 5px; }
+.pos-btn {
+  background: var(--bg); border: 1.5px solid var(--border);
+  color: var(--muted); font-family: 'Space Grotesk', sans-serif;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.5px; padding: 4px 9px;
+  border-radius: 7px; cursor: pointer; transition: all .2s;
+}
+.pos-btn:hover { background: var(--bg2); color: var(--text); }
+.pos-btn.p1 { background: #fff7ed; border-color: var(--T0); color: var(--T0); }
+.pos-btn.p2 { background: #f8fafc; border-color: #94a3b8; color: #475569; }
+.pos-btn.p3 { background: #fffbeb; border-color: #d97706; color: #b45309; }
+.pos-btn.p4 { background: #faf5ff; border-color: var(--T1); color: var(--T1); }
+.pos-pts { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700; min-width: 32px; text-align: right; color: var(--border); }
+.pos-pts.has { color: var(--T0); }
+
+/* ── BOTTOM RESET ── */
+.bottom-reset { max-width: 720px; margin: 20px auto 0; padding: 0 14px; }
+.bottom-reset .reset-btn { width: 100%; padding: 12px; font-size: 12px; text-align: center; display: block; border-radius: 10px; }
+
+/* ── DASHBOARD ── */
+.dash-wrap { max-width: 720px; margin: 0 auto; padding: 0 14px; }
+.dash-sec-title {
+  font-family: 'Space Grotesk', sans-serif; font-size: 11px; font-weight: 700;
+  letter-spacing: 4px; color: var(--muted); text-transform: uppercase; padding: 20px 0 10px;
+}
+
+.lb-team-row {
+  display: flex; align-items: center; gap: 12px;
+  background: var(--card); border: 1.5px solid var(--border);
+  border-radius: 14px; padding: 14px 16px; margin-bottom: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05); transition: all .3s;
+}
+.lb-team-row.rank-1 { border-color: var(--T0); box-shadow: 0 4px 20px rgba(234,88,12,0.12); }
+.lb-team-row.rank-2 { border-color: #c4b5fd; }
+.lb-team-row.rank-3 { border-color: #94a3b8; }
+.lb-team-row.rank-4 { border-color: #cbd5e1; }
+.lb-rank { font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 800; line-height: 1; min-width: 30px; text-align: center; }
+.rank-1 .lb-rank { color: var(--T0); }
+.rank-2 .lb-rank { color: var(--T1); }
+.rank-3 .lb-rank { color: #64748b; }
+.rank-4 .lb-rank { color: #94a3b8; }
+.lb-team-dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; border: 2px solid rgba(0,0,0,0.1); }
+.lb-team-name { font-family: 'Space Grotesk', sans-serif; font-size: 16px; font-weight: 700; letter-spacing: 1px; flex: 1; color: var(--text); text-transform: uppercase; }
+.lb-team-pts { text-align: right; }
+.lb-team-pts .big { font-family: 'Playfair Display', serif; font-size: 32px; font-weight: 800; line-height: 1; color: var(--T0); }
+.lb-team-pts .lbl { font-family: 'Space Grotesk', sans-serif; font-size: 9px; font-weight: 700; letter-spacing: 2px; color: var(--muted); text-transform: uppercase; }
+.lb-bar-wrap { width: 100%; margin-top: 8px; }
+.lb-bar-bg { background: var(--bg2); border-radius: 4px; height: 5px; overflow: hidden; }
+.lb-bar-fill { height: 5px; border-radius: 4px; transition: width .6s ease; }
+.lb-breakdown { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+.lb-chip { font-family: 'Space Grotesk', sans-serif; font-size: 9px; font-weight: 700; letter-spacing: 1px; padding: 2px 7px; border-radius: 20px; background: var(--bg2); color: var(--muted); border: 1px solid var(--border); }
+.lb-chip.scored { background: #fff7ed; color: var(--T0); border-color: #fed7aa; }
+
+.mom-lb-row {
+  display: flex; align-items: center; gap: 12px;
+  background: var(--card); border: 1.5px solid var(--border);
+  border-radius: 12px; padding: 11px 14px; margin-bottom: 7px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+}
+.mom-lb-rank { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 800; min-width: 26px; text-align: center; color: var(--muted); }
+.mom-lb-rank.top { color: var(--T0); }
+.mom-lb-name { font-family: 'Space Grotesk', sans-serif; font-size: 14px; font-weight: 700; letter-spacing: 0.5px; flex: 1; color: var(--text); }
+.mom-lb-sports { font-family: 'DM Sans', sans-serif; font-size: 11px; color: var(--muted); margin-top: 1px; }
+.mom-lb-count { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 800; color: var(--T0); line-height: 1; display: flex; flex-direction: column; align-items: center; }
+.mom-lb-count span { font-family: 'Space Grotesk', sans-serif; font-size: 8px; font-weight: 700; letter-spacing: 2px; color: var(--muted); line-height: 1; margin-top: 2px; text-transform: uppercase; }
+.star-row { display: flex; gap: 2px; margin-top: 3px; }
+.star { font-size: 9px; opacity: 0.2; } .star.lit { opacity: 1; }
+.empty-state { font-family: 'Space Grotesk', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 2px; color: var(--muted); text-align: center; padding: 20px 0; text-transform: uppercase; }
+
+/* BLR badge */
+.blr-badge {
+  display: inline-block;
+  background: linear-gradient(135deg, #fff7ed, #faf5ff);
+  border: 1.5px solid #fed7aa; color: var(--T0);
+  font-family: 'Space Grotesk', sans-serif; font-size: 10px; font-weight: 700;
+  letter-spacing: 2px; padding: 2px 10px; border-radius: 20px;
+  margin-left: 8px; vertical-align: middle;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="brand-sq">SQUARE<br>YARDS</div>
+    <div class="brand-text">
+      <div class="ev">12<span>th</span> Foundation Day <span class="blr-badge">BANGALORE</span></div>
+      <div class="loc">Play With Passion · Win With Team Spirit</div>
+    </div>
+  </div>
+  <div class="hdr-right">
+    <div id="sync-status"></div>
+    <button class="reset-btn" onclick="resetAll()">↺ Reset</button>
+  </div>
+</header>
+
+<div class="tabs">
+  <button class="tab-btn active" onclick="switchTab('scorer')" id="tab-scorer">⚽ Scorekeeper</button>
+  <button class="tab-btn" onclick="switchTab('dashboard')" id="tab-dashboard">🏆 Dashboard</button>
+</div>
+
+<div id="scoreboard" class="scoreboard"></div>
+<div id="view-scorer"><div id="app"></div></div>
+<div id="view-dashboard" style="display:none"><div class="dash-wrap" id="dash"></div></div>
+
+<script>
+const S = {
+  teams: ['TEAM ORANGE','TEAM PURPLE','TEAM WHITE','TEAM BLACK'],
+  fixtures: {
+    cricket:    [{w:null,mom:''},{w:null,mom:''},{w:null,mom:''},{w:null,mom:''},{w:null,mom:''},{w:null,mom:''}],
+    soccer:     [{w:null,mom:''},{w:null,mom:''},{w:null,mom:''},{w:null,mom:''},{w:null,mom:''},{w:null,mom:''}],
+    volley:     [{w:null,mom:''},{w:null,mom:''},{w:null,mom:''},{w:null,mom:''},{w:null,mom:''},{w:null,mom:''}],
+    badminton:  [{w:null,mom:''},{w:null,mom:''},{w:null,mom:''},{w:null,mom:''},{w:null,mom:''},{w:null,mom:''}],
+    tabletennis:[{w:null,mom:''},{w:null,mom:''},{w:null,mom:''},{w:null,mom:''},{w:null,mom:''},{w:null,mom:''}],
+  },
+  culturals:  [null,null,null,null],
+  girlsrelay: [null,null,null,null],
+  culturalPerformer: '',
+};
+
+const FIX_PAIRS   = [[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]];
+const FIX_LABELS  = ['Match 1','Match 2','Match 3','Match 4','Match 5','Match 6'];
+const PTS         = {cricket:4,soccer:4,volley:4,badminton:3,tabletennis:3};
+const SPORT_NAMES = {cricket:'Cricket',soccer:'Soccer',volley:'Volleyball',badminton:'Badminton',tabletennis:'Table Tennis'};
+const C_PTS       = {1:10,2:8,3:5,4:2};
+const R_PTS       = {1:4,2:2,3:1,4:0};
+const TCOLORS     = ['#ea580c','#7c3aed','#94a3b8','#1e293b'];
+let activeTab = 'scorer';
+let saveTimer = null;
+
+// ── SUPABASE ──────────────────────────────────────────────────────────────────
+const SB_URL = 'https://vmzcwnzsyaeqvvwqhjjr.supabase.co';
+const SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZtemN3bnpzeWFlcXZ2d3FoampyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzMzMTcyNjYsImV4cCI6MjA4ODg5MzI2Nn0.UD1FLFJ6xtn_D060zfEye1ekxMLGEyJFqTar04eFldY';
+
+function setSyncStatus(s) {
+  const el = document.getElementById('sync-status');
+  if (!el) return;
+  const map = {saving:'⏳ Saving...',saved:'✅ Synced',error:'🔴 Sync Error',loading:'⏳ Loading...'};
+  el.textContent = map[s] || '';
+}
+async function saveToSupabase() {
+  setSyncStatus('saving');
+  try {
+    const res = await fetch(`${SB_URL}/rest/v1/blr_fd12_state?id=eq.main`, {
+      method:'PATCH',
+      headers:{'apikey':SB_KEY,'Authorization':`Bearer ${SB_KEY}`,'Content-Type':'application/json','Prefer':'return=minimal'},
+      body: JSON.stringify({data:S, updated_at:new Date().toISOString()})
+    });
+    if (!res.ok) throw new Error();
+    setSyncStatus('saved'); setTimeout(()=>setSyncStatus(''),2000);
+  } catch(e) { setSyncStatus('error'); }
+}
+async function loadFromSupabase() {
+  setSyncStatus('loading');
+  try {
+    const res = await fetch(`${SB_URL}/rest/v1/blr_fd12_state?id=eq.main&select=data`, {
+      headers:{'apikey':SB_KEY,'Authorization':`Bearer ${SB_KEY}`}
+    });
+    const rows = await res.json();
+    const d = rows[0]?.data;
+    if (d && Object.keys(d).length > 0) {
+      if (d.teams)                          S.teams = d.teams;
+      if (d.fixtures)                       S.fixtures = d.fixtures;
+      if (d.culturals)                      S.culturals = d.culturals;
+      if (d.girlsrelay)                     S.girlsrelay = d.girlsrelay;
+      if (d.culturalPerformer !== undefined) S.culturalPerformer = d.culturalPerformer;
+    }
+    setSyncStatus('saved'); setTimeout(()=>setSyncStatus(''),2000);
+  } catch(e) { setSyncStatus('error'); }
+  renderAll();
+}
+function saveState() {
+  if (saveTimer) clearTimeout(saveTimer);
+  saveTimer = setTimeout(saveToSupabase, 700);
+}
+
+// ── TOTALS ────────────────────────────────────────────────────────────────────
+function totals() {
+  return [0,1,2,3].map(ti => {
+    let t = 0;
+    for (const [k,pts] of Object.entries(PTS))
+      S.fixtures[k].forEach(fx => { if (fx.w===ti) t+=pts; });
+    t += C_PTS[S.culturals[ti]]  || 0;
+    t += R_PTS[S.girlsrelay[ti]] || 0;
+    return t;
+  });
+}
+function sportBreakdown(ti) {
+  const out = {};
+  for (const [k,pts] of Object.entries(PTS)) { let p=0; S.fixtures[k].forEach(fx=>{if(fx.w===ti)p+=pts;}); out[k]=p; }
+  out.culturals  = C_PTS[S.culturals[ti]]  || 0;
+  out.girlsrelay = R_PTS[S.girlsrelay[ti]] || 0;
+  return out;
+}
+function momLeaderboard() {
+  const map = {};
+  for (const [key,fxArr] of Object.entries(S.fixtures)) {
+    fxArr.forEach(fx => {
+      const name=(fx.mom||'').trim(); if(!name) return;
+      const n=name.toUpperCase();
+      if(!map[n]) map[n]={name:n,count:0,sports:[]};
+      map[n].count++; map[n].sports.push(SPORT_NAMES[key]);
+    });
+  }
+  return Object.values(map).sort((a,b)=>b.count-a.count);
+}
+
+// ── SCOREBOARD ────────────────────────────────────────────────────────────────
+function renderScoreboard() {
+  const tot=totals(), max=Math.max(...tot);
+  document.getElementById('scoreboard').innerHTML = [0,1,2,3].map(i=>`
+    <div class="team-card tc${i} ${tot[i]===max&&max>0?'leader':''}">
+      <input class="tname-inp" value="${S.teams[i]}" placeholder="TEAM ${i+1}"
+        oninput="S.teams[${i}]=this.value;saveState();renderAll()">
+      <div class="ttotal">${tot[i]}</div>
+      <div class="pts-lbl">Points</div>
+      ${tot[i]===max&&max>0?'<div class="lead-badge">🏆 Leading</div>':''}
+    </div>`).join('');
+}
+
+function tdot(i){ return `<span class="tdot" style="background:${TCOLORS[i]}"></span>`; }
+function tn(i)  { return S.teams[i]; }
+
+function fixBlock(key,fi) {
+  const fx=S.fixtures[key][fi], [a,b]=FIX_PAIRS[fi];
+  return `
+  <div class="fix-row">
+    <div class="fix-matchlbl">${FIX_LABELS[fi]}</div>
+    <div class="fix-teams">
+      <div class="fix-team">${tdot(a)}<span>${tn(a)}</span></div>
+      <div class="vs">vs</div>
+      <div class="fix-team right"><span>${tn(b)}</span>${tdot(b)}</div>
+    </div>
+    <div class="win-btns">
+      <button class="win-btn ${fx.w===a?'sel-'+a:''}" onclick="setW('${key}',${fi},${a})">${tn(a)} Win</button>
+      <button class="draw-btn ${fx.w==='draw'?'sel-draw':''}" onclick="setW('${key}',${fi},'draw')">Draw</button>
+      <button class="win-btn ${fx.w===b?'sel-'+b:''}" onclick="setW('${key}',${fi},${b})">${tn(b)} Win</button>
+    </div>
+    <div class="mom-row">
+      <span class="mom-lbl">⭐ MOM</span>
+      <input class="mom-inp ${fx.mom?'filled':''}" placeholder="Man of the Match" value="${fx.mom}"
+        oninput="S.fixtures['${key}'][${fi}].mom=this.value;this.classList.toggle('filled',!!this.value);saveState()">
+    </div>
+  </div>`;
+}
+
+function sportCard(key,label,meta,pts) {
+  return `
+  <div class="ev-card ec-${key}">
+    <div class="ev-hdr">
+      <div><div class="ev-title">${label}</div><div class="ev-meta">${meta}</div></div>
+      <div class="ev-badge">${pts} pts / win</div>
+    </div>
+    ${FIX_PAIRS.map((_,fi)=>fixBlock(key,fi)).join('')}
+  </div>`;
+}
+
+function posCard(stateKey,label,meta,ptsMap,badge) {
+  const rows=[0,1,2,3].map(i=>{
+    const cur=S[stateKey][i],pts=ptsMap[cur]||0;
+    const btns=[1,2,3,4].map(p=>{
+      const lbl=p===1?'1st':p===2?'2nd':p===3?'3rd':'4th';
+      return `<button class="pos-btn ${cur===p?'p'+p:''}" onclick="setPos('${stateKey}',${i},${p})">${lbl}</button>`;
+    }).join('');
+    return `
+    <div class="pos-row">
+      ${tdot(i)}
+      <span class="pos-name">${tn(i)}</span>
+      <div class="pos-btns">${btns}</div>
+      <span class="pos-pts ${pts?'has':''}">${pts?'+'+pts:''}</span>
+    </div>`;
+  }).join('');
+  return `
+  <div class="ev-card ec-${stateKey}">
+    <div class="ev-hdr">
+      <div><div class="ev-title">${label}</div><div class="ev-meta">${meta}</div></div>
+      <div class="ev-badge">${badge}</div>
+    </div>
+    <div class="pos-rows">${rows}</div>
+  </div>`;
+}
+
+function renderScorer() {
+  document.getElementById('app').innerHTML = `
+    <div class="sec-hdr">▸ Culturals</div>
+    <div class="events-wrap">
+      ${posCard('culturals','CULTURALS','Min. 10 participants · 15 mins max',C_PTS,'10 · 8 · 5 · 2 pts')}
+      <div class="ev-card ec-culturals">
+        <div class="mom-row" style="padding:11px 16px">
+          <span class="mom-lbl">🎭 Best Performer</span>
+          <input class="mom-inp ${S.culturalPerformer?'filled':''}" placeholder="Best Cultural Performer" value="${S.culturalPerformer}"
+            oninput="S.culturalPerformer=this.value;this.classList.toggle('filled',!!this.value);saveState()">
+        </div>
+      </div>
+    </div>
+    <div class="sec-hdr">▸ Sports — Round Robin Fixtures</div>
+    <div class="events-wrap">
+      ${sportCard('cricket','CRICKET','8 Players · 5 Overs',4)}
+      ${sportCard('soccer','SOCCER','6/7 Players · 20 Min Match',4)}
+      ${sportCard('volley','VOLLEYBALL','6 Players · 15 Pt 3 Sets',4)}
+      ${sportCard('badminton','BADMINTON','2 Players · 21 Pt 3 Sets',3)}
+      ${sportCard('tabletennis','TABLE TENNIS','2 Players · 21 Pt Set',3)}
+    </div>
+    <div class="sec-hdr">▸ Girls Relay</div>
+    <div class="events-wrap">
+      ${posCard('girlsrelay','GIRLS RELAY','4 Players per team · 4 Teams format',R_PTS,'4 · 2 · 1 pts')}
+    </div>
+    <div class="bottom-reset">
+      <button class="reset-btn" onclick="resetAll()">↺ Reset All Scores</button>
+    </div>`;
+}
+
+function renderDashboard() {
+  const tot=totals(), maxPts=Math.max(...tot,1);
+  const ranked=[0,1,2,3].map(i=>({i,name:S.teams[i],pts:tot[i],color:TCOLORS[i],breakdown:sportBreakdown(i)})).sort((a,b)=>b.pts-a.pts);
+  let rank=1;
+  ranked.forEach((t,idx)=>{ if(idx>0&&t.pts<ranked[idx-1].pts) rank=idx+1; t.rank=rank; });
+  const rankEmoji={1:'🥇',2:'🥈',3:'🥉',4:'4'};
+  const rankClass={1:'rank-1',2:'rank-2',3:'rank-3',4:'rank-4'};
+  const allKeys=[...Object.keys(PTS),'culturals','girlsrelay'];
+  const sLabels={...SPORT_NAMES,culturals:'Culturals',girlsrelay:'Girls Relay'};
+
+  const teamLB=ranked.map(t=>{
+    const barPct=Math.round((t.pts/maxPts)*100);
+    const chips=allKeys.map(k=>{const p=t.breakdown[k]||0;return `<span class="lb-chip ${p>0?'scored':''}">${sLabels[k]}${p>0?' +'+p:''}</span>`;}).join('');
+    return `
+    <div class="lb-team-row ${rankClass[t.rank]}">
+      <div class="lb-rank">${rankEmoji[t.rank]}</div>
+      <span class="lb-team-dot" style="background:${t.color}"></span>
+      <div style="flex:1">
+        <div class="lb-team-name">${t.name}</div>
+        <div class="lb-bar-wrap"><div class="lb-bar-bg"><div class="lb-bar-fill" style="width:${barPct}%;background:${t.color}"></div></div></div>
+        <div class="lb-breakdown">${chips}</div>
+      </div>
+      <div class="lb-team-pts"><div class="big">${t.pts}</div><div class="lbl">pts</div></div>
+    </div>`;
+  }).join('');
+
+  const momList=momLeaderboard();
+  const momRows=momList.length===0
+    ? `<div class="empty-state">No Man of Match entries yet</div>`
+    : momList.map((m,idx)=>{
+        const stars=Array.from({length:Math.min(m.count,5)},()=>'<span class="star lit">⭐</span>').join('');
+        return `
+        <div class="mom-lb-row">
+          <div class="mom-lb-rank ${idx===0?'top':''}">${idx+1}</div>
+          <div style="flex:1">
+            <div class="mom-lb-name">${m.name}</div>
+            <div class="mom-lb-sports">${m.sports.join(' · ')}</div>
+            <div class="star-row">${stars}</div>
+          </div>
+          <div class="mom-lb-count">${m.count}<span>MOM Wins</span></div>
+        </div>`;
+      }).join('');
+
+  document.getElementById('dash').innerHTML=`
+    <div class="dash-sec-title">▸ Team Leaderboard</div>
+    ${teamLB}
+    <div class="dash-sec-title" style="padding-top:20px">▸ Man of the Match — Leaderboard</div>
+    ${momRows}
+    <div class="dash-sec-title" style="padding-top:20px">▸ Best Cultural Performer</div>
+    ${S.culturalPerformer.trim()
+      ? `<div class="mom-lb-row" style="border-color:#fed7aa;background:#fff7ed">
+          <div class="mom-lb-rank top">🎭</div>
+          <div style="flex:1">
+            <div class="mom-lb-name">${S.culturalPerformer.trim().toUpperCase()}</div>
+            <div class="mom-lb-sports">Cultural Performance</div>
+          </div>
+          <div class="mom-lb-count" style="color:var(--T0)">⭐<span>Star</span></div>
+        </div>`
+      : `<div class="empty-state">No performer entered yet</div>`}
+    <div style="height:20px"></div>`;
+}
+
+function switchTab(tab) {
+  activeTab=tab;
+  document.getElementById('view-scorer').style.display    = tab==='scorer'    ? '':'none';
+  document.getElementById('view-dashboard').style.display = tab==='dashboard' ? '':'none';
+  document.getElementById('tab-scorer').classList.toggle('active',    tab==='scorer');
+  document.getElementById('tab-dashboard').classList.toggle('active', tab==='dashboard');
+  if (tab==='dashboard') renderDashboard();
+}
+function setW(key,fi,val) {
+  S.fixtures[key][fi].w = S.fixtures[key][fi].w===val ? null : val;
+  saveState(); renderAll();
+}
+function setPos(key,ti,pos) {
+  if(S[key][ti]===pos){S[key][ti]=null;}
+  else{S[key]=S[key].map((v,i)=>(i!==ti&&v===pos)?null:v);S[key][ti]=pos;}
+  saveState(); renderAll();
+}
+function resetAll() {
+  if (!confirm('Reset ALL scores and results?')) return;
+  for (const k of Object.keys(S.fixtures))
+    S.fixtures[k]=[{w:null,mom:''},{w:null,mom:''},{w:null,mom:''},{w:null,mom:''},{w:null,mom:''},{w:null,mom:''}];
+  S.culturals=[null,null,null,null];
+  S.girlsrelay=[null,null,null,null];
+  S.culturalPerformer='';
+  S.teams=['TEAM ORANGE','TEAM PURPLE','TEAM WHITE','TEAM BLACK'];
+  saveToSupabase(); renderAll();
+}
+function renderAll() {
+  renderScoreboard();
+  if(activeTab==='scorer')    renderScorer();
+  if(activeTab==='dashboard') renderDashboard();
+}
+
+loadFromSupabase();
+</script>
+</body>
+</html>
